@@ -21,9 +21,11 @@ Both files provide the same citation fields and formatting features. Choose the 
 - Supports standard Vancouver numbering or square-bracket numbering, depending on the selected file
 - Adapted for Karolinska Institutet requirements
 - Support for Swedish Laws Reference Style
-- Bilingual support (English and Swedish terms)
+- English and Swedish locale terms for reference labels
+- Lists the first six creators, followed by "et al." when there are more
 - **Software, Applications, and AI Tools support** (Computer programs, Mobile applications, Large language models, Text-to-image models)
 - **Medium field support** for specifying item types (replaces [Internet] with specific medium)
+- KI templates for books, chapters, conference contributions, newspapers, reports, legislation, theses, web sources, datasets, media, patents, and figures
 - **Enhanced identifier handling** with priority: DOI → PMID → ISSN → URL for articles; ISBN → URL for books
 - **Extra field support** for Figure/Table/Image references with page numbers
 - Version abbreviation as "ver."

@@ -37,7 +37,9 @@ Choose the file that matches the numbering format required by your publication o
 
 - Journal articles display only the **year**
 - Books display only the **year**
-- Web pages and some electronic sources show full dates in specific contexts ([cited YYYY Month DD])
+- Web pages and other online sources include a cited date when both URL and Accessed are entered
+- Missing publication years display `[date unknown]`; for copyright-year fallbacks, use Zotero's Original Date field only when it represents the copyright year
+- Web page update dates can be entered as `event-date: YYYY-MM-DD` in Extra
 
 ### URLs and Access Dates
 
@@ -62,7 +64,7 @@ Choose the file that matches the numbering format required by your publication o
 | Issue | Issue number | 3 | Enter number only (no parentheses) |
 | Pages | Page range | 145-149 | Enter full range; CSL formats as 145-9 |
 | Date | Year | 2019 | Enter full date if known; only year is displayed |
-| DOI | DOI identifier | 10.1234/example | If present, creates DOI URL in "Available from:" |
+| DOI | DOI identifier | 10.1234/example | Printed as `DOI: 10.1234/example`; otherwise PMID, ISSN, or URL is used |
 | URL | Web address | <https://example.com/article> | Only used if no DOI present |
 | Accessed | Access date | 2024-01-15 | Shown for online articles with URL/DOI |
 
@@ -102,11 +104,10 @@ Choose the file that matches the numbering format required by your publication o
 | Item Type | - | Book | Must be set correctly |
 | Author | Author names | Smith, John; Brown, Robert | Enter as: Last, First. Output: Smith J, Brown R |
 | Title | Book title | Introduction to microbiology | Full book title |
-| Edition | Edition number | 2 | Enter number only; displayed as "2nd ed." |
+| Edition | Edition number | 2 | Enter number only; displayed as "2 ed." |
 | Place | Publisher location | London | City of publication |
 | Publisher | Publisher name | Academic Press | Publisher name |
 | Date | Year | 2020 | Enter full date; only year displayed |
-| # of Pages | Total pages | 456 | Optional; shown as "456 p." if provided |
 | ISBN | ISBN | 978-0-123456-78-9 | Not displayed in citation |
 | URL | Web address | <https://example.com/book> | For electronic books; adds [Internet] tag |
 | Accessed | Access date | 2024-01-15 | For electronic books |
@@ -125,7 +126,7 @@ Choose the file that matches the numbering format required by your publication o
 **Formatted Citation:**
 
 ```text
-[1] Smith J, Brown R. Introduction to microbiology. 2nd ed. London: Academic Press; 2020.
+[1] Smith J, Brown R. Introduction to microbiology. 2 ed. London: Academic Press; 2020.
 ```
 
 ### Electronic Book Example
@@ -272,10 +273,9 @@ Choose the file that matches the numbering format required by your publication o
 | Author | Student name | Peterson, Anna | Author of thesis |
 | Title | Thesis title | Genetic markers in cancer research | Full thesis title |
 | Type | Degree type | Doctoral dissertation | Or "Master's thesis" |
-| Place | University location | Stockholm | City in brackets [Stockholm] |
+| Place | University location | Stockholm | City of publication |
 | Publisher | University name | Karolinska Institutet | Name of institution |
 | Date | Year | 2023 | Year of completion |
-| # of Pages | Total pages | 234 | Optional |
 | URL | Web address | <http://hdl.handle.net/example> | For electronic access |
 | Accessed | Access date | 2024-01-15 | If accessed online |
 
@@ -293,13 +293,13 @@ Choose the file that matches the numbering format required by your publication o
 **Formatted Citation:**
 
 ```text
-[1] Peterson A. Genetic markers in cancer research [Doctoral dissertation]. [Stockholm]: Karolinska Institutet; 2023.
+[1] Peterson A. Genetic markers in cancer research [Doctoral dissertation]. Stockholm: Karolinska Institutet; 2023.
 ```
 
 ### Thesis/Dissertation - Special Notes
 
 - Thesis type appears in brackets after title: `[Doctoral dissertation]` or `[Master's thesis]`
-- University location appears in brackets: `[Stockholm]`
+- University location is not bracketed
 - For Swedish theses, you may use Swedish terms if appropriate
 
 ---
@@ -371,7 +371,7 @@ Choose the file that matches the numbering format required by your publication o
 ### 3. Edition Format
 
 ❌ **Wrong**: Entering "2nd edition" or "Second edition" in the edition field
-✅ **Correct**: Enter just the number "2"
+✅ **Correct**: Enter just the number "2"; it is rendered as `2 ed.` (localized by document language)
 
 ### 4. Issue Numbers
 
@@ -397,6 +397,26 @@ Choose the file that matches the numbering format required by your publication o
 
 ❌ **Wrong**: Entering multiple authors in one field: "Smith, John; Brown, Robert"
 ✅ **Correct**: Use separate author entries (click + to add another author)
+
+---
+
+## Additional KI Reference Types
+
+The styles also format the KI guide's web, media, dataset, legal, patent, and visual-source references. Choose the closest Zotero item type and supply the corresponding CSL fields:
+
+- **Chapter in an authored book**: use Book Section without an Editor; enter the book author in Author, book title in Book Title, and chapter number in Chapter Number.
+- **Conference contribution**: use Conference Paper; enter the proceedings title in Book Title, conference name in Conference Name, and conference date/place in Extra as `event-date: YYYY-MM-DD` and `event-place: Place` when Zotero does not expose those fields.
+- **Electronic reports**: use Report; enter series and serial number in Collection Title and Collection Number. A report number without series metadata is rendered as `Report No.:`.
+- **Legislation**: use Statute/Regulation; enter the SFS/HSLF-FS/SOSFS/SOU/Ds identifier in Number. For SOU and Ds entries, include the identifier in the title as shown in the KI template.
+- **Theses**: use Thesis; enter the thesis label in Type/Genre, and use Original Date for copyright year only if publication year is missing.
+- **Datasets**: use Dataset; enter a non-first version in Version. If Version is blank, the reference does not show one.
+- **Database parts**: use CSL item type `entry` (a Zotero Extra type override may be needed); enter the database name in Book Title, the part name in Title, and the database's beginning year in Date.
+- **Blogs and social posts**: use Blog Post for blog posts. Enter the blog's beginning year in Extra as `event-date: YYYY` when available. For X posts, use a Zotero item type mapped to CSL `post`; set Medium to `tweet` for a pre-2023 post or the appropriate localized type label. Blog title goes in Blog Title.
+- **Films/podcasts**: use Film or Broadcast; enter contributors in their corresponding Zotero roles (Producer, Director, Narrator). Use Medium for the specified medium label.
+- **Patents**: use Patent; enter inventor(s) as Author, assignee as Publisher, jurisdiction in Jurisdiction, and patent identifier in Number. Use Type/Genre for a localized inventor label if needed.
+- **Images, figures, tables, and appendices**: use Medium for the item type and Extra/Notes for the exact source label, title, page, or license URL where applicable.
+
+Some KI template fields have no dedicated CSL variable. For those, use Zotero's Extra field as shown above or include the required identifier in the title; CSL cannot infer omitted metadata.
 
 ---
 
